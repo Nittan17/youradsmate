@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Designing Services - YourAdsMate</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+    />
+
+    <style>
+      /* --- 1. VARIABLES & RESET --- */
+      :root {
+        --color-white: #ffffff;
+        --color-orange: #FF8157;
+        --color-dark: #1A1A1A;
+        --color-gray-bg: #f9fafb; /* tailwind gray-50 */
+        --color-text-gray: #4b5563; /* tailwind gray-600 */
+        --font-main: 'Outfit', sans-serif;
+        --container-padding-mobile: 1.5rem;
+        --container-padding-desktop: 5rem; /* approx px-20 */
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-main);
+        background-color: var(--color-white);
+        color: var(--color-dark);
+        overflow-x: hidden;
+        line-height: 1.5;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* --- 2. UTILITY & ANIMATION CLASSES --- */
+      
+      /* Lenis Smooth Scroll */
+      html.lenis { height: auto; }
+      .lenis.lenis-smooth { scroll-behavior: auto; }
+      .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-stopped { overflow: hidden; }
+
+      /* --- 3. BUTTONS --- */
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background-color: var(--color-orange);
+        color: var(--color-white);
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        transform: translateX(5px);
+        background-color: #e66a40;
+      }
+
+      .btn-cta {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: var(--color-orange);
+        color: var(--color-white);
+        border-radius: 9999px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-cta:hover {
+        background-color: var(--color-white);
+        color: var(--color-orange);
+      }
+
+      /* --- 4. SECTIONS --- */
+
+      /* General Section Padding */
+      section {
+        width: 100%;
+        padding: 5rem var(--container-padding-desktop); /* Desktop padding */
+      }
+
+      @media (max-width: 1024px) {
+        section {
+          padding: 4rem var(--container-padding-mobile); /* Mobile padding */
+        }
+      }
+
+      /* HERO SECTION */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.5rem;
+        background-color: aqua; /* Kept from original source */
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-left {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 10;
+      }
+
+      .hero-tag {
+        color: var(--color-orange);
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+      }
+
+      .hero-title {
+        font-size: 3.75rem; /* lg:text-6xl */
+        font-weight: 700;
+        color: var(--color-dark);
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+      }
+
+      .hero-desc {
+        font-size: 1.125rem;
+        color: var(--color-text-gray);
+        margin-bottom: 2rem;
+        max-width: 28rem;
+      }
+
+      .hero-right {
+        width: 50%;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .laptop-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 36rem;
+      }
+
+      .laptop-frame {
+        border: 12px solid #1a1a1a;
+        border-radius: 12px 12px 0 0;
+        position: relative;
+        overflow: hidden;
+        background: #000;
+        aspect-ratio: 16 / 9;
+      }
+
+      .laptop-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.9;
+        transition: opacity 0.5s ease;
+      }
+      
+      .laptop-frame img:hover {
+        opacity: 1;
+      }
+
+      .laptop-base {
+        height: 16px;
+        background: #1a1a1a;
+        border-radius: 0 0 12px 12px;
+        width: 110%;
+        margin-left: -5%;
+        position: relative;
+      }
+
+      /* Responsive Hero */
+      @media (max-width: 1024px) {
+        #hero {
+          flex-direction: column;
+          padding-top: 4rem;
+          padding-bottom: 4rem;
+        }
+        .hero-left, .hero-right {
+          width: 100%;
+        }
+        .hero-right {
+          justify-content: center;
+        }
+        .hero-title {
+          font-size: 2.25rem;
+        }
+      }
+
+      /* INTRO SECTION (#section-2) */
+      #section-2 {
+        background-color: red;
+      }
+
+      .intro-container {
+        display: flex;
+        flex-direction: row;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .intro-left {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .intro-title {
+        font-size: 2.25rem; /* lg:text-4xl */
+        font-weight: 700;
+        color: var(--color-dark);
+        line-height: 1.3;
+      }
+
+      .intro-text {
+        color: var(--color-text-gray);
+        line-height: 1.625;
+      }
+
+      .intro-highlight {
+        border-left: 4px solid var(--color-orange);
+        padding-left: 1rem;
+        font-weight: 500;
+        color: var(--color-text-gray);
+      }
+
+      .intro-right {
+        width: 50%;
+      }
+
+      .intro-img-wrapper {
+        position: relative;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .intro-img-wrapper img {
+        width: 100%;
+        height: auto;
+        transform: scale(1);
+        transition: transform 0.7s ease;
+      }
+
+      .intro-img-wrapper img:hover {
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 1024px) {
+        .intro-container {
+          flex-direction: column;
+        }
+        .intro-left, .intro-right {
+          width: 100%;
+        }
+        .intro-title {
+          font-size: 1.875rem;
+        }
+      }
+
+      /* SERVICES SECTION (#section-3) */
+      #section-3 {
+        background-color: var(--color-white);
+      }
+
+      .services-container {
+        display: flex;
+        flex-direction: row;
+        gap: 4rem;
+      }
+
+      .services-left {
+        width: 41.66%; /* 5/12 */
+        height: fit-content;
+      }
+
+      /* Sticky behavior for desktop */
+      @media (min-width: 1024px) {
+        .services-left {
+          position: sticky;
+          top: 6rem;
+        }
+      }
+
+      .services-title {
+        font-size: 3rem; /* lg:text-5xl */
+        font-weight: 700;
+        color: var(--color-dark);
+        line-height: 1.2;
+        margin-bottom: 2rem;
+      }
+
+      .services-desc {
+        font-size: 1.125rem;
+        color: var(--color-text-gray);
+      }
+
+      .services-img-box {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        margin-top: 2rem;
+      }
+      
+      .services-img-box img {
+        width: 100%;
+        height: 16rem;
+        object-fit: cover;
+      }
+
+      .services-right {
+        width: 58.33%; /* 7/12 */
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .services-header {
+        margin-bottom: 1rem;
+      }
+
+      .services-label {
+        color: var(--color-orange);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .services-line {
+        height: 4px;
+        width: 5rem;
+        background-color: var(--color-dark);
+      }
+
+      .service-card {
+        background-color: var(--color-gray-bg);
+        padding: 2rem;
+        border-radius: 0.75rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-left: 4px solid transparent;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        border-left: 4px solid var(--color-orange);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .service-icon {
+        color: var(--color-orange);
+        font-size: 2.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .service-card h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .service-card p {
+        color: var(--color-text-gray);
+        line-height: 1.625;
+      }
+
+      @media (max-width: 1024px) {
+        .services-container {
+          flex-direction: column;
+        }
+        .services-left, .services-right {
+          width: 100%;
+        }
+        .services-title {
+          font-size: 2rem;
+        }
+      }
+
+      /* SHOWCASE SECTION (#section-4) */
+      #section-4 {
+        background-color: var(--color-dark);
+        color: var(--color-white);
+        padding-bottom: 5rem;
+      }
+
+      .showcase-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .showcase-title {
+        font-size: 3rem;
+        font-weight: 700;
+      }
+
+      .showcase-subtitle {
+        color: #9ca3af; /* gray-400 */
+        margin-top: 1rem;
+      }
+
+      .swiper-slide img {
+        border-radius: 0.5rem;
+        width: 100%;
+        display: block;
+      }
+
+      /* Swiper Nav Buttons Customization */
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: var(--color-orange) !important;
+        background: rgba(255, 255, 255, 0.9);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .swiper-button-next:after,
+      .swiper-button-prev:after {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      @media (max-width: 768px) {
+        .showcase-title {
+          font-size: 2.25rem;
+        }
+      }
+
+      .clients-section {
+    padding: var(--section-padding) 0;
+    background-color: var(--color-white);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 20px 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--color-black);
+}
+
+
+
+@media (max-width: 1024px) {
+  .section-header h2 {
+        font-size: 2rem;
+    }
+}
+    
+@media (max-width: 768px) {
+  .section-header h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+   .section-header h2 {
+        font-size: 1.6rem;
+    }
+}
+      /* CLIENT SECTION (Partially custom CSS in original, cleaned up here) */
+      .section-client {
+        width: 100%;
+        min-height: 60vh;
+        background-color: var(--color-white);
+        padding: 100px 0;
+      }
+
+      .section-title {
+        font-size: 3rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--color-dark);
+      }
+
+      .section-subtitle {
+        font-size: 1.25rem;
+        text-align: center;
+        margin-bottom: 60px;
+        color: var(--color-dark);
+        opacity: 0.8;
+      }
+
+      .client-carousel-wrapper {
+        position: relative;
+      }
+
+      .client-carousel-wrapper::before,
+      .client-carousel-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 150px;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .client-carousel-wrapper::before {
+        left: 0;
+        background: linear-gradient(to right, var(--color-white), transparent);
+      }
+
+      .client-carousel-wrapper::after {
+        right: 0;
+        background: linear-gradient(to left, var(--color-white), transparent);
+      }
+
+      .client-swiper {
+        width: 100%;
+      }
+
+      .client-logo {
+        width: 100%;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: var(--color-white);
+        border: 1px solid rgba(26, 26, 26, 0.1);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .client-logo:hover {
+        border-color: var(--color-orange);
+        transform: translateY(-5px);
+      }
+
+      .client-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: all 0.3s ease;
+      } 
+
+      .client-logo:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+      /* Clients Section */
+.clients-section {
+    padding: var(--section-padding) 2;
+    background-color: var(--color-white);
+}
+
+.clients-swiper {
+    padding: 20px 0;
+}
+
+.client-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: var(--color-white);
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    height: 100px;
+    transition: all 0.3s ease;
+}
+
+.client-item:hover {
+    border-color: var(--color-orange);
+    transform: translateY(-3px);
+}
+
+.client-item img {
+    max-width: 100%;
+    max-height: 100px; 
+    object-position: center;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.client-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+      /* WHY US SECTION (#why-us) */
+      #why-us {
+        background-color: var(--color-white);
+      }
+
+      .why-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4rem;
+      }
+
+      .why-left {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .why-label {
+        color: var(--color-orange);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .why-title {
+        font-size: 2.25rem; /* lg:text-4xl */
+        font-weight: 700;
+        color: var(--color-dark);
+        line-height: 1.2;
+      }
+
+      .why-desc {
+        color: var(--color-text-gray);
+        line-height: 1.625;
+        text-align: justify;
+      }
+
+      .why-right {
+        width: 50%;
+      }
+
+      .why-img-box {
+        position: relative;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        border: 8px solid var(--color-white);
+      }
+
+      .why-img-box img {
+        width: 100%;
+        height: auto;
+        transition: transform 0.7s ease;
+      }
+
+      .why-img-box img:hover {
+        transform: scale(1.1);
+      }
+
+      @media (max-width: 1024px) {
+        .why-container {
+          flex-direction: column;
+        }
+        .why-left, .why-right {
+          width: 100%;
+        }
+      }
+
+      /* FAQ SECTION (#faq) */
+      #faq {
+        background-color: var(--color-gray-bg);
+      }
+
+      .faq-container {
+        max-width: 56rem; /* 4xl */
+        margin: 0 auto;
+      }
+
+      .faq-main-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        text-align: center;
+        color: var(--color-dark);
+        margin-bottom: 3rem;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .faq-item {
+        background-color: var(--color-white);
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .faq-question h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        padding-right: 2rem;
+      }
+
+      .faq-icon {
+        color: var(--color-orange);
+        transition: transform 0.3s ease;
+      }
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out, padding 0.3s ease;
+        background-color: var(--color-gray-bg);
+        color: var(--color-text-gray);
+      }
+      
+      .faq-answer-content {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+        transition: max-height 0.5s ease-in;
+      }
+
+      /* CTA SECTION */
+      #cta {
+        background-color: var(--color-dark);
+        color: var(--color-white);
+        text-align: center;
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+      }
+
+      .cta-title {
+        font-size: 2.25rem; /* lg:text-5xl */
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-subtitle {
+        color: #9ca3af;
+        font-size: 1.125rem;
+        margin-bottom: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .cta-title {
+          font-size: 3rem;
+        }
+      }
+
+      /* Responsive Text Adjustments */
+      @media (max-width: 1024px) {
+        .section-title { font-size: 2.5rem; }
+      }
+      @media (max-width: 768px) {
+        .section-title { font-size: 2rem; margin-bottom: 40px; }
+        .section-subtitle { font-size: 1rem; }
+      }
+      @media (max-width: 480px) {
+        .section-title { font-size: 1.75rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="smooth-wrapper">  
+      <!-- SECTION 1: HERO -->
+      <!-- Kept inline style per original request/file, though it contrasts with theme -->
+      <section id="hero">
+        <!-- 1 section-left -->
+        <div class="hero-left">
+          <p class="hero-tag gsap-hero-text">Top Designing Services</p>
+          <h1 class="hero-title gsap-hero-text">Website Designing Services</h1>
+          <p class="hero-desc gsap-hero-text">Custom designs that replicate your vision and voice</p>
+          <a href="#contact" class="btn-primary gsap-hero-text">
+            Enquire Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- 2 section-right -->
+        <div class="hero-right gsap-hero-img">
+          <div class="laptop-wrapper">
+            <div class="laptop-frame">
+              <img
+                src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1000&auto=format&fit=crop"
+                alt="Website Creative Work"
+              />
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTRO / PHILOSOPHY -->
+      <section id="section-2">
+        <div class="intro-container">
+          <!-- 2section-left -->
+          <div class="intro-left trigger-sec2">
+            <h1 class="intro-title">
+              Designs that bring change to your digital presence and reach
+            </h1>
+            <p class="intro-text">
+              Whether you want to amplify brand awareness or voice and sell
+              products and services, effective website design is that bridge
+              that connects and lead you to new conversions or a lost prospect.
+            </p>
+            <p class="intro-text">
+              A website speaks for you without you being physically present. In
+              today’s world, the online presence of your brand and business is
+              an indispensable need. Whether its an organization or a personal
+              business, it can only boom if it is virtually present for the
+              world to see.
+            </p>
+            <p class="intro-text intro-highlight">
+              Whenever we hear a brand name, we tend to validate it by searching
+              it online before anything else. Hence, a well-designed website
+              that reflects your brand’s vision is crucial and of paramount
+              importance for your business to flourish.
+            </p>
+          </div>
+
+          <!-- 2section-right -->
+          <div class="intro-right trigger-sec2-img">
+            <div class="intro-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1000&auto=format&fit=crop"
+                alt="Person designing website"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: CORE SERVICES & FUTURE -->
+      <section id="section-3" style="background-color: yellow;">
+        <div class="services-container">
+          <!-- Left Section (Sticky Description) -->
+          <div class="services-left">
+            <h2 class="services-title">
+              We Are Shaping the Future of Your Brand with Design Ideas That
+              Inspire and Elevate Your Digital Presence
+            </h2>
+            <p class="services-desc">
+              The process to designing a website is more than just layout
+              finding and coding.
+            </p>
+            <div class="services-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop"
+                alt="Web design concept"
+              />
+            </div>
+          </div>
+
+          <!-- Right Section (Core Services Vertical Stack) -->
+          <div class="services-right" style="background-color: yellowgreen;">
+            <div class="services-header">
+              <h3 class="services-label">Our Core Services</h3>
+              <div class="services-line"></div>
+            </div>
+
+            <!-- Service 1 -->
+            <div class="service-card service-item">
+              <div class="service-icon">
+                <i class="fa-solid fa-pen-ruler"></i>
+              </div>
+              <h1>Custom web designs</h1>
+              <p>
+                We craft websites tailored to your brand's personality and
+                goals. Every design is built from scratch, ensuring originality
+                and impact. Your website becomes a true reflection of what your
+                business stands for. Custom design means better engagement,
+                stronger identity, and lasting impressions.
+              </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card service-item">
+              <div class="service-icon">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <h1>Screen Responsive</h1>
+              <p>
+                Our designs adapt perfectly to every screen, from mobile to
+                desktop. Users enjoy a smooth and consistent experience on any
+                device. Responsiveness ensures better performance,
+                accessibility, and reach. Wherever your audience visits from,
+                your website always looks its best.
+              </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card service-item">
+              <div class="service-icon">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </div>
+              <h1>Search Friendly</h1>
+              <p>
+                We structure designs that support clean coding and SEO best
+                practices. Your website becomes easier for search engines to
+                crawl and rank. Optimized layouts help drive more traffic and
+                improve visibility online. Search-friendly design connects your
+                brand with the right audience naturally.
+              </p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card service-item">
+              <div class="service-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <h1>Top-Notch UI/UX Experience</h1>
+              <p>
+                We focus on intuitive interfaces that feel simple, smooth, and
+                enjoyable. User journeys are crafted to reduce friction and
+                boost interaction. Beautiful visuals blend with smart
+                functionality for a seamless flow. The result is a premium
+                digital experience that keeps visitors coming back.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SHOWCASE (Swiper Carousel) -->
+      <section id="section-4">
+        <div class="showcase-header">
+          <h1 class="showcase-title">Our Latest Work</h1>
+          <p class="showcase-subtitle">
+            Explore our portfolio of digital excellence
+          </p>
+        </div>
+
+        <div class="swiper mySwiperWork" style="padding-bottom: 3rem; padding-left: 1rem; padding-right: 1rem;">
+          <div class="swiper-wrapper">
+            <!-- 9 Image Cards -->
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/222/FFF?text=Project+1" alt="Work 1" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/333/FFF?text=Project+2" alt="Work 2" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/444/FFF?text=Project+3" alt="Work 3" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/555/FFF?text=Project+4" alt="Work 4" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/666/FFF?text=Project+5" alt="Work 5" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/777/FFF?text=Project+6" alt="Work 6" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/888/FFF?text=Project+7" alt="Work 7" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/999/FFF?text=Project+8" alt="Work 8" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/600x400/000/FFF?text=Project+9" alt="Work 9" />
+            </div>
+          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+
+        <!-- Client Logos -->
+    <section class="clients-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Work</h2>
+                <p>Not Just Clients, They Are More Like Partners</p>
+            </div>
+
+            <div class="swiper clients-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/chaman_logo.png" alt="Client 1"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/a1 logo.png" alt="Client 2"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/DN LOGO.png" alt="Client 3"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/golden logo.png" alt="Client 4"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/gulatidental_logo.png" alt="Client 5"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/ibsa_logo.png" alt="Client 6"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/OnlyyLive_logo.png" alt="Client 7"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/security_logo.png" alt="Client 8"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/vishwal_logo.png" alt="Client 9"></div></div>
+                    <div class="swiper-slide"><div class="client-item"><img src="/images/walia logo.png" alt="Client 10"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+      <!-- CLIENT LOGO SECTION -->
+      <!--<section class="section-client" data-scroll-section style="background-color: violet;">
+        <h1 class="section-title" data-scroll data-scroll-speed="1">
+          Client Work
+        </h1>
+        <p class="section-subtitle" data-scroll data-scroll-speed="1">
+          Not Just Clients, They Are More Like Partners
+        </p>
+        <div class="client-carousel-wrapper">
+          <div class="swiper client-swiper">
+            <div class="swiper-wrapper">-->
+               <!--Updated images to use placeholders if local paths break, or keep original URLs -->
+              <!--<div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://placehold.co/200x80?text=Logo+1" alt="Client Logo 1" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://placehold.co/200x80?text=Logo+2" alt="Client Logo 2" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=200&q=80" alt="Client Logo 3" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=200&q=80" alt="Client Logo 4" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=200&q=80" alt="Client Logo 5" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=200&q=80" alt="Client Logo 6" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=200&q=80" alt="Client Logo 7" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=200&q=80" alt="Client Logo 8" />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="client-logo">
+                  <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=200&q=80" alt="Client Logo 9" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>-->
+
+      <!-- SECTION 6: WHY CHOOSE US -->
+      <section id="why-us" style="background-color: tomato;">
+        <div class="why-container">
+          <!-- Left Sub Section -->
+          <div class="why-left">
+            <p class="why-label">Reasons to Work With Us</p>
+            <h1 class="why-title">
+              Why YourAdsMate for your website designing?
+            </h1>
+            <p class="why-desc">
+              Choosing YourAdsmate for your website design means partnering with
+              a team that understands how to blend creativity, strategy, and
+              performance into a powerful digital presence. YourAdsmate focuses
+              on building websites that not only look exceptional but also work
+              as effective tools for brand growth. From custom web designs that
+              match your brand's identity to fully responsive layouts that
+              perform flawlessly on every screen, every detail is crafted with
+              precision. Unlike generic design services, YourAdsmate combines
+              clean aesthetics with search-friendly structure, ensuring your
+              site ranks better and reaches a wider audience. The team also
+              prioritizes top-notch UI/UX design, creating smooth, intuitive
+              user journeys that increase engagement and conversions. What truly
+              sets YourAdsmate apart is the commitment to understanding your
+              business goals and transforming them into a digital experience
+              that feels unique, purposeful, and high-impact. With a balance of
+              creativity and technical expertise, YourAdsmate ensures your
+              website becomes a long-term asset, not just a project. If you want
+              a website that elevates your brand, builds trust, and drives
+              measurable results, YourAdsmate is the partner you can count on.
+            </p>
+          </div>
+
+          <!-- Right Sub Section -->
+          <div class="why-right">
+            <div class="why-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop"
+                alt="YourAdsMate Team Helping"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FAQ -->
+      <section id="faq" style="background-color: teal;">
+        <div class="faq-container">
+          <h1 class="faq-main-title">
+            Frequently Asked Questions
+          </h1>
+
+          <div class="faq-list" id="faq-container">
+            <!-- 1 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>1. Why is Pondering Over Website Designs an Important Step in Web Development?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Carefully planning your website design ensures that every
+                  element serves a purpose. It helps align visuals,
+                  functionality, and user experience with your brand goals. At
+                  YourAdsmate, this planning stage allows us to understand your
+                  audience, map out user journeys, and create a structure that
+                  supports both creativity and performance. Good planning
+                  reduces future revisions, saves time, and results in a more
+                  strategic, effective website.
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>2. Do You Change the Design of Existing Websites?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Yes, YourAdsmate offers full website redesign services.
+                  Whether your site feels outdated, slow, or no longer
+                  represents your brand, we upgrade it with a modern layout,
+                  improved user experience, and better performance. Our
+                  redesigns focus on responsive design, faster load times, SEO
+                  improvements, and a fresh look that strengthens your digital
+                  presence.
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>3. Why is CMS (Content Management System) in Web Design Important?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  A CMS makes it easy for you to manage, update, and grow your
+                  website without depending on a developer. It allows you to add
+                  content, upload images, publish blogs, and make edits quickly.
+                  At YourAdsmate, we use CMS platforms that offer flexibility,
+                  security, and scalability, ensuring your website remains
+                  future-ready and easy to maintain.
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>4. What Are the Big NOs When Designing a Website?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Some common mistakes to avoid include cluttered layouts,
+                  slow-loading pages, and inconsistent branding. Overuse of
+                  animations, unclear navigation, and poor mobile responsiveness
+                  can also harm the user experience. At YourAdsmate, we design
+                  with clarity and purpose — avoiding anything that distracts
+                  users or lowers your website's performance.
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>5. What All Do You Consider While Designing the Layout of the Website?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  YourAdsmate focuses on structure, user flow, and clarity. We
+                  consider visual hierarchy, spacing, color balance, and ease of
+                  navigation. Each layout is designed to guide users smoothly
+                  from one section to another. We also prioritize
+                  responsiveness, accessibility, and conversion-driven
+                  placements to ensure the layout works beautifully on every
+                  device.
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>6. Will My Website Design Be Search-Engine Friendly?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Absolutely. YourAdsmate builds websites with SEO in mind from
+                  day one. Our designs include clean coding, optimized images,
+                  mobile-friendly layouts, fast load speeds, and a proper
+                  heading structure — all essential elements of SEO. This
+                  ensures your website is highly discoverable and better
+                  positioned to rank on search engines.
+                </div>
+              </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>7. Why Is SEO a Crucial Part of Web Design?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  SEO and web design work together to drive visibility and
+                  growth. A beautifully designed site is only effective if
+                  people can find it. SEO ensures your content is discoverable,
+                  improves ranking, and brings targeted traffic. At YourAdsmate,
+                  we integrate SEO into the design process so your site looks
+                  great and performs well online.
+                </div>
+              </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-question">
+                <h3>8. Which CMS Tools Do You Use?</h3>
+                <i class="fa-solid fa-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  YourAdsmate works with popular and reliable CMS platforms to
+                  suit different business needs. We primarily use WordPress,
+                  Shopify, and Webflow for their flexibility, strong support,
+                  and SEO-friendly structure. Based on your requirements, we
+                  recommend the CMS that offers the best performance,
+                  scalability, and ease of use.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER CTA -->
+      <section id="cta">
+        <h2 class="cta-title">
+          Let's make something great together
+        </h2>
+        <p class="cta-subtitle">
+          Walk the digital talk with YourAdsMate
+        </p>
+        <a href="#start" class="btn-cta">
+          start a project
+        </a>
+      </section>
+    </main>
+
+    <!-- JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+   
+
+    <script>
+      // 1. Initialize Smooth Scroll (Lenis)
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: "vertical",
+        gestureDirection: "vertical",
+        smooth: true,
+        mouseMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Connect GSAP ScrollTrigger to Lenis
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 2. Hero Animations
+      const tlHero = gsap.timeline();
+      tlHero
+        .from(".gsap-hero-text", {
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.2,
+          ease: "power3.out",
+        })
+        .from(
+          ".gsap-hero-img",
+          {
+            x: 50,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power3.out",
+          },
+          "-=0.8"
+        );
+
+      // 3. Section 2 Animations
+      gsap.from(".trigger-sec2", {
+        scrollTrigger: {
+          trigger: "#section-2",
+          start: "top 80%",
+        },
+        x: -50,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+      });
+      gsap.from(".trigger-sec2-img", {
+        scrollTrigger: {
+          trigger: "#section-2",
+          start: "top 80%",
+        },
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out",
+      });
+
+      // 4. Core Services Animations (Vertical Stagger)
+      gsap.from(".service-item", {
+        scrollTrigger: {
+          trigger: "#section-3",
+          start: "top 70%",
+        },
+        y: 100,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.2, 
+        ease: "back.out(1.7)",
+      });
+
+      // 5. Initialize Swiper JS (Showcase)
+      const swiperWork = new Swiper(".mySwiperWork", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        autoplay: {
+          delay: 3000,
+          disableOnInteraction: false,
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 30,
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 30,
+          },
+        },
+      });
+
+      // Clients Swiper (Auto-scroll)
+const clientsSwiper = new Swiper('.clients-swiper', {
+    slidesPerView: 2,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+        delay: 0,
+        disableOnInteraction: false,
+    },
+    speed: 3500,
+    freeMode: true,
+    freeModeMomentum: false,
+    breakpoints: {
+        480: {
+            slidesPerView: 3,
+            spaceBetween: 25,
+        },
+        768: {
+            slidesPerView: 4,
+            spaceBetween: 30,
+        },
+        1024: {
+            slidesPerView: 5,
+            spaceBetween: 35,
+        },
+        1200: {
+            slidesPerView: 6,
+            spaceBetween: 40,
+        },
+    },
+});
+
+      // Client Logos Swiper
+      const clientSwiper = new Swiper('.client-swiper', {
+          slidesPerView: 2,
+          spaceBetween: 20,
+          loop: true,
+          autoplay: {
+              delay: 0,
+              disableOnInteraction: false,
+          },
+          speed: 3000,
+          freeMode: true,
+          freeModeMomentum: false,
+          breakpoints: {
+              480: {
+                  slidesPerView: 3,
+                  spaceBetween: 30,
+              },
+              768: {
+                  slidesPerView: 4,
+                  spaceBetween: 40,
+              },
+              1024: {
+                  slidesPerView: 6,
+                  spaceBetween: 50,
+              },
+          },
+      });
+
+      // 7. FAQ Toggle Logic
+      function toggleFaq(element) {
+        // Close others
+        const allFaqs = document.querySelectorAll(".faq-item");
+        allFaqs.forEach((item) => {
+          if (item !== element) {
+            item.classList.remove("active");
+          }
+        });
+        // Toggle current
+        element.classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>
